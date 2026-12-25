@@ -3,7 +3,7 @@
   "compilerOptions": {
     "noEmit": true,
     "types": ["vite/client", "node"],
-    "paths": { "@terella/react": ["../../dist/index.d.ts"] }
+    "paths": { "@terella-project/react": ["../../dist/index.d.ts"] }
   },
   "include": ["main.tsx", "vite.config.ts"]
 }

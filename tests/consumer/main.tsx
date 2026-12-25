@@ -2,13 +2,13 @@
 // published entry points, types, and stylesheet work for a consumer.
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@terella/react/styles.css";
+import "@terella-project/react/styles.css";
 import {
   Alert, AppShell, Badge, Button, Checkbox, Collapsible, EmptyState, Field, IconButton, MainContent,
   NavItem, Panel, Select, Sidebar, SidebarSection, Skeleton, Stack, StatusBar, StatusIndicator,
   StatusSeparator, Table, Tabs, TextArea, TextInput, ThemeProvider, TitleBar, Toolbar, findTheme,
   themeList,
-} from "@terella/react";
+} from "@terella-project/react";
 
 function Fixture() {
   const [theme, setTheme] = useState(themeList[0]);

@@ -1,4 +1,4 @@
-# @terella/react
+# @terella-project/react
 
 Compact, composable React components with the look and feel of the
 [Terella](https://github.com/terella-project/terella) desktop app. Use them to build
@@ -11,9 +11,24 @@ props, `children`, and explicit callbacks.
 
 ## Install
 
-```sh
-bun add @terella/react react react-dom
+The package is published to GitHub Packages, so installs need a GitHub token
+with the `read:packages` scope. Point the `@terella-project` scope at GitHub
+Packages in your project's `.npmrc` (Bun and npm both read it):
+
+```ini
+@terella-project:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
+
+Then install it with React:
+
+```sh
+export GITHUB_TOKEN=<token with read:packages>   # or: export GITHUB_TOKEN="$(gh auth token)"
+bun add @terella-project/react react react-dom
+```
+
+In GitHub Actions, the workflow's `GITHUB_TOKEN` works if the consuming repository
+has been granted access to the package in its package settings.
 
 React 19 is a peer dependency.
 
@@ -25,11 +40,11 @@ so nothing leaks into the rest of the page.
 
 ```tsx
 import { useState } from "react";
-import "@terella/react/styles.css";
+import "@terella-project/react/styles.css";
 import {
   AppShell, Button, MainContent, NavItem, Sidebar, SidebarSection, StatusBar,
   StatusIndicator, Tabs, ThemeProvider, TitleBar,
-} from "@terella/react";
+} from "@terella-project/react";
 
 export function App() {
   const [view, setView] = useState("overview");
@@ -103,7 +118,7 @@ desktop app ships dark themes only. `themeList` holds all eleven, and
 ```
 
 ```tsx
-import { ThemeProvider, createTheme, terellaLight } from "@terella/react";
+import { ThemeProvider, createTheme, terellaLight } from "@terella-project/react";
 
 const brand = createTheme("Brand", { blue: "#3b82f6", selection: "#1e3a8a" });
 const brandLight = createTheme("Brand Light", { blue: "#1d4ed8" }, terellaLight);
@@ -129,6 +144,21 @@ bun run sync:themes --check  # fail if src/palettes.ts no longer matches the Rus
 
 `src/palettes.ts` is generated; change the desktop app's `custom_themes.rs` and
 rerun `sync:themes` instead of editing it by hand.
+
+## Releasing
+
+`.github/workflows/publish.yml` publishes to GitHub Packages when a `v*` tag is
+pushed. It first checks that the tag matches `package.json`'s version, then runs
+the type check, the tests (100% coverage required), and the consumer build.
+
+```sh
+# bump "version" in package.json, commit, then:
+git tag v0.1.0
+git push origin main v0.1.0
+```
+
+Running the workflow manually (workflow_dispatch) publishes the version
+currently in `package.json`.
 
 ## License
 

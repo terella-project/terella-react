@@ -7,8 +7,8 @@ export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
   resolve: {
     alias: [
-      { find: /^@terella\/react\/styles\.css$/, replacement: dist("styles.css") },
-      { find: /^@terella\/react$/, replacement: dist("index.js") },
+      { find: /^@terella-project\/react\/styles\.css$/, replacement: dist("styles.css") },
+      { find: /^@terella-project\/react$/, replacement: dist("index.js") },
     ],
   },
   build: { outDir: "dist", emptyOutDir: true },
