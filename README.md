@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/hero.png" alt="Terella React components in the Tokyo Night, Terella Light, and Catppuccin Mocha themes: an app shell with a runs table, status badges with a release checklist, and a workflow form" width="100%">
+</p>
+
 # @terella-project/react
 
 Compact, composable React components with the look and feel of the
