@@ -1,0 +1,10 @@
+@terella/react
+Copyright (c) 2026 Geoff Seemueller
+
+Styles, theme palettes, and component designs are derived from the Terella
+desktop app (https://github.com/terella-project/terella), specifically
+crates/cli/src/ui/components.rs and crates/cli/src/custom_themes.rs.
+
+Licensed under the MIT License (LICENSE-MIT) or the Apache License, Version 2.0
+(LICENSE-APACHE), at your option. Use is additionally subject to the Revenue
+Sharing Agreement in REVENUE-SHARING.md for covered organizations.
