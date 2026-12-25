@@ -1,0 +1,5 @@
+html, body { margin: 0; }
+.sb-canvas { padding: 16px; min-height: 100vh; }
+.sb-canvas[data-view="docs"] { min-height: 0; }
+.sb-canvas[data-bleed] { padding: 0; height: 100vh; }
+.sb-canvas[data-bleed][data-view="docs"] { height: 480px; }

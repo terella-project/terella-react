@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+storybook-static/
+*storybook.log
+muxox-debug.log
+__screenshots__/
+tests/consumer/dist/
+*.tsbuildinfo
+.agents/
+AGENTS.md
+muxox.toml
+.DS_Store
