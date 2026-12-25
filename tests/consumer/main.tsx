@@ -6,11 +6,9 @@ import "@terella/react/styles.css";
 import {
   Alert, AppShell, Badge, Button, Checkbox, Collapsible, EmptyState, Field, IconButton, MainContent,
   NavItem, Panel, Select, Sidebar, SidebarSection, Skeleton, Stack, StatusBar, StatusIndicator,
-  StatusSeparator, Table, Tabs, TextArea, TextInput, ThemeProvider, TitleBar, Toolbar, themes,
-  type TerellaTheme,
+  StatusSeparator, Table, Tabs, TextArea, TextInput, ThemeProvider, TitleBar, Toolbar, findTheme,
+  themeList,
 } from "@terella/react";
-
-const themeList: TerellaTheme[] = Object.values(themes);
 
 function Fixture() {
   const [theme, setTheme] = useState(themeList[0]);
@@ -28,7 +26,7 @@ function Fixture() {
               <IconButton aria-label="Toggle sidebar" aria-controls="fixture-sidebar" aria-expanded={sidebarOpen}
                 onClick={() => setSidebarOpen(!sidebarOpen)}>≡</IconButton>
               <Select aria-label="Theme" value={theme.name}
-                onChange={(event) => setTheme(themeList.find((t) => t.name === event.target.value)!)}>
+                onChange={(event) => setTheme(findTheme(event.target.value)!)}>
                 {themeList.map((t) => <option key={t.name}>{t.name}</option>)}
               </Select>
             </>

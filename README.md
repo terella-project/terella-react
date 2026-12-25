@@ -66,7 +66,7 @@ container) when you use `AppShell` as a full-window layout.
 
 | Group | Components |
 | --- | --- |
-| Theme | `ThemeProvider`, `useTheme`, `createTheme`, `themeToStyle`, `tokyoNight`, `catppuccinMocha`, `terellaLight` |
+| Theme | `ThemeProvider`, `useTheme`, `createTheme`, `findTheme`, `themeToStyle`, `themes`, `themeList`, `desktopThemes`, and one export per theme |
 | Layout | `AppShell`, `TitleBar`, `Sidebar`, `SidebarSection`, `NavItem`, `MainContent`, `Panel`, `Toolbar`, `StatusBar`, `StatusSeparator`, `Stack`, `Divider` |
 | Controls | `Button`, `IconButton`, `Field`, `TextInput`, `TextArea`, `Select`, `Checkbox` |
 | Content and state | `Tabs`, `Badge`, `StatusIndicator`, `Alert`, `EmptyState`, `Skeleton`, `Collapsible`, `Table` |
@@ -86,9 +86,21 @@ Notes:
 
 ## Themes
 
-Tokyo Night is the default. Catppuccin Mocha is copied from the desktop app, and
-Terella Light is a light companion that keeps the same hues (the desktop app
-ships dark themes only).
+All ten desktop app themes are included, with identical colors and in the same
+order: Tokyo Night (the default), Catppuccin Mocha, Dracula, Nord, Gruvbox Dark,
+Solarized Dark, One Dark Pro, Rosé Pine, Synthwave '84, and GitHub Dark. They are
+exported individually (`dracula`, `rosePine`, …) and as `desktopThemes`.
+
+Terella Light is an extra light theme that keeps Tokyo Night's hues, since the
+desktop app ships dark themes only. `themeList` holds all eleven, and
+`findTheme(name)` looks one up by name, ignoring case, like the desktop app's
+`Theme::by_name`.
+
+```tsx
+<Select value={theme.name} onChange={(e) => setTheme(findTheme(e.target.value)!)}>
+  {themeList.map((t) => <option key={t.name}>{t.name}</option>)}
+</Select>
+```
 
 ```tsx
 import { ThemeProvider, createTheme, terellaLight } from "@terella/react";
@@ -111,7 +123,12 @@ bun run typecheck
 bun run build          # dist/index.js, dist/*.d.ts, dist/styles.css
 bun run dev            # rebuild dist/ on change
 bun run test:consumer  # build, then compile a fixture app against dist/
+bun run sync:themes    # regenerate src/palettes.ts from ../terella's custom_themes.rs
+bun run sync:themes --check  # fail if src/palettes.ts no longer matches the Rust source
 ```
+
+`src/palettes.ts` is generated; change the desktop app's `custom_themes.rs` and
+rerun `sync:themes` instead of editing it by hand.
 
 ## License
 

@@ -21,6 +21,7 @@
     "dev": "vite build --watch",
     "build": "vite build && tsc -p tsconfig.build.json && bun -e \"await Bun.write('dist/styles.css', Bun.file('src/styles.css'))\"",
     "typecheck": "tsc --noEmit",
+    "sync:themes": "bun scripts/sync-themes.ts",
     "test": "vitest run --coverage",
     "test:consumer": "bun run build && vite build --config tests/consumer/vite.config.ts && tsc -p tests/consumer/tsconfig.json"
   },

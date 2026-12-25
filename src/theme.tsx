@@ -1,5 +1,9 @@
 import { createContext, useContext, type ComponentProps, type CSSProperties } from "react";
 import { cx } from "./cx";
+import {
+  catppuccinMocha, desktopThemes, dracula, githubDark, gruvboxDark, nord, oneDarkPro, rosePine,
+  solarizedDark, synthwave84, tokyoNight,
+} from "./palettes";
 
 export interface ThemeTokens {
   bgPrimary: string;
@@ -35,34 +39,6 @@ export interface TerellaTheme {
   tokens: ThemeTokens;
 }
 
-export const tokyoNight: TerellaTheme = {
-  name: "Tokyo Night",
-  colorScheme: "dark",
-  tokens: {
-    bgPrimary: "#1a1b26", bgSecondary: "#24283b", bgTertiary: "#292e42",
-    fgPrimary: "#c0caf5", fgSecondary: "#a9b1d6", fgMuted: "#565f89",
-    red: "#f7768e", green: "#9ece6a", yellow: "#e0af68", blue: "#7aa2f7",
-    magenta: "#bb9af7", cyan: "#7dcfff", orange: "#ff9e64", purple: "#9d7cd8",
-    border: "#3b4261", selection: "#33467c", cursor: "#c0caf5", lineHighlight: "#292e42",
-    keyword: "#9d7cd8", string: "#9ece6a", function: "#7aa2f7", type: "#2ac3de",
-    comment: "#565f89", constant: "#ff9e64", operator: "#89ddff",
-  },
-};
-
-export const catppuccinMocha: TerellaTheme = {
-  name: "Catppuccin Mocha",
-  colorScheme: "dark",
-  tokens: {
-    bgPrimary: "#1e1e2e", bgSecondary: "#181825", bgTertiary: "#313244",
-    fgPrimary: "#cdd6f4", fgSecondary: "#bac2de", fgMuted: "#6c7086",
-    red: "#f38ba8", green: "#a6e3a1", yellow: "#f9e2af", blue: "#89b4fa",
-    magenta: "#f5c2e7", cyan: "#94e2d5", orange: "#fab387", purple: "#cba6f7",
-    border: "#45475a", selection: "#45475a", cursor: "#f5e0dc", lineHighlight: "#313244",
-    keyword: "#cba6f7", string: "#a6e3a1", function: "#89b4fa", type: "#f9e2af",
-    comment: "#6c7086", constant: "#fab387", operator: "#89dceb",
-  },
-};
-
 // The desktop app ships dark palettes only; this light companion keeps the
 // Tokyo Night hues, darkened enough to stay readable on light surfaces.
 export const terellaLight: TerellaTheme = {
@@ -79,7 +55,19 @@ export const terellaLight: TerellaTheme = {
   },
 };
 
-export const themes = { tokyoNight, catppuccinMocha, terellaLight } as const;
+export const themes = {
+  tokyoNight, catppuccinMocha, dracula, nord, gruvboxDark, solarizedDark,
+  oneDarkPro, rosePine, synthwave84, githubDark, terellaLight,
+} as const;
+
+/** Every bundled theme: the desktop app's themes in its order, then Terella Light. */
+export const themeList: readonly TerellaTheme[] = [...desktopThemes, terellaLight];
+
+/** Look up a bundled theme by name, ignoring case. */
+export function findTheme(name: string): TerellaTheme | undefined {
+  const wanted = name.toLowerCase();
+  return themeList.find((theme) => theme.name.toLowerCase() === wanted);
+}
 
 /** Derive a custom theme from an existing one, overriding only the tokens you name. */
 export function createTheme(

@@ -6,7 +6,8 @@ import {
   Alert, AppShell, Badge, Button, Checkbox, Collapsible, cx, Divider, EmptyState, Field, IconButton,
   MainContent, NavItem, Panel, Select, Sidebar, SidebarSection, Skeleton, Stack, StatusBar,
   StatusIndicator, StatusSeparator, Table, Tabs, TextArea, TextInput, ThemeProvider, TitleBar, Toolbar,
-  catppuccinMocha, createTheme, terellaLight, themeToStyle, themes, tokyoNight, useTheme,
+  catppuccinMocha, createTheme, desktopThemes, dracula, findTheme, githubDark, rosePine, synthwave84,
+  terellaLight, themeList, themeToStyle, themes, tokyoNight, useTheme,
 } from "../src";
 
 describe("theme", () => {
@@ -25,8 +26,44 @@ describe("theme", () => {
     expect(createTheme("Dim", {}, terellaLight, "dark").colorScheme).toBe("dark");
   });
 
-  it("exposes every bundled theme", () => {
-    expect(Object.values(themes).map((theme) => theme.name)).toEqual(["Tokyo Night", "Catppuccin Mocha", "Terella Light"]);
+  it("ports all ten desktop themes in the desktop app's order", () => {
+    expect(desktopThemes.map((theme) => theme.name)).toEqual([
+      "Tokyo Night", "Catppuccin Mocha", "Dracula", "Nord", "Gruvbox Dark",
+      "Solarized Dark", "One Dark Pro", "Rosé Pine", "Synthwave '84", "GitHub Dark",
+    ]);
+    expect(desktopThemes.every((theme) => theme.colorScheme === "dark")).toBe(true);
+  });
+
+  it("lists every bundled theme, ending with Terella Light", () => {
+    expect(themeList).toHaveLength(11);
+    expect(themeList.at(-1)).toBe(terellaLight);
+    expect(new Set(themeList.map((theme) => theme.name)).size).toBe(11);
+    expect(Object.values(themes)).toEqual(expect.arrayContaining([...themeList]));
+    expect(Object.keys(themes)).toHaveLength(11);
+  });
+
+  it("defines all 25 tokens as hex colors in every theme", () => {
+    const keys = Object.keys(tokyoNight.tokens).sort();
+    expect(keys).toHaveLength(25);
+    for (const theme of themeList) {
+      expect(Object.keys(theme.tokens).sort()).toEqual(keys);
+      for (const value of Object.values(theme.tokens)) expect(value).toMatch(/^#[0-9a-f]{6}$/);
+    }
+  });
+
+  it("keeps spot-checked colors identical to the desktop source", () => {
+    expect(dracula.tokens.magenta).toBe("#ff79c6");
+    expect(rosePine.name).toBe("Rosé Pine");
+    expect(synthwave84.name).toBe("Synthwave '84");
+    expect(githubDark.tokens.operator).toBe("#ff7b72");
+    expect(githubDark.tokens.comment).toBe("#8b949e");
+  });
+
+  it("finds themes by name, ignoring case", () => {
+    expect(findTheme("dracula")).toBe(dracula);
+    expect(findTheme("ROSÉ PINE")).toBe(rosePine);
+    expect(findTheme("Terella Light")).toBe(terellaLight);
+    expect(findTheme("Missing")).toBeUndefined();
   });
 
   it("scopes variables to the provider root and shares the theme through context", () => {
